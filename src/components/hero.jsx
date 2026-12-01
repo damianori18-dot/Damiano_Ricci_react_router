@@ -6,13 +6,13 @@ export default function Hero() {
     };
     return (
         <>
-            <div className="container-fluid py-4">
-                <div className="row">
-                    <div className="col-12">
-                        <h1 className="text-center crimson-text-bold color-s">Benvenuto in React {name}!</h1>
+            <div className="w-full py-4">
+                <div className="flex flex-wrap">
+                    <div className="w-full">
+                        <h1 className="mb-2 text-center text-[2.5rem] leading-[1.2] crimson-text-bold color-s">Benvenuto in React {name}!</h1>
                     </div>
-                    <div className="col-12">
-                        <label className="label-style">Name:</label>
+                    <div className="w-full">
+                        <label className="label-style ms-5">Name:</label>
                         <input className="input-style"
                             type="text"
                             value={name}

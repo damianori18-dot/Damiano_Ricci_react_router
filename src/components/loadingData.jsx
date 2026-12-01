@@ -26,7 +26,7 @@ export default function LoadingData() {
     return (
         <>
             <Button onClick={handleClick} bg='bg-s'>Mostra utenti</Button>
-            <List flexDirection="flex-column">
+            <List flexDirection="flex-col">
 
                 {isVisible && users.map((user) => {
                     return <List.Items key={user.id}>{user.name} / {user.email}</List.Items>

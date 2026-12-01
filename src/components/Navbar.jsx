@@ -1,45 +1,48 @@
 import { Link } from "react-router";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { UserContext } from "../context/UserContext.jsx";
 import useScroll from "../hooks/useScroll.js";
 
 export default function Navbar() {
     const { user } = useContext(UserContext);
     const [scrolled, scrollY] = useScroll()
+    const [menuOpen, setMenuOpen] = useState(false)
 
     return (
 
-        <nav ref={scrolled} className={`navbar navbar-expand-lg nav-cus p-3 ${scrollY > 0 ? 'nav-scroll' : 'nav-0'}`}  data-bs-theme='dark'>
-            <div className="container-fluid">
-                <Link to={'/'} className="navbar-brand color-p crimson-text-bold">React</Link>
-                <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span className="navbar-toggler-icon"></span>
+        <nav ref={scrolled} className={`nav-cus sticky top-0 z-50 p-3 ${scrollY > 0 ? 'nav-scroll' : 'nav-0'}`}>
+                <div className="flex w-full items-center justify-between px-3">
+                <Link to={'/'} className="color-p crimson-text-bold text-xl no-underline">React</Link>
+                <button className="flex h-10 w-10 flex-col items-center justify-center gap-1 rounded border border-white/40 lg:hidden" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-controls="navbarNav" aria-expanded={menuOpen} aria-label="Toggle navigation">
+                    <span className="h-0.5 w-5 bg-white"></span>
+                    <span className="h-0.5 w-5 bg-white"></span>
+                    <span className="h-0.5 w-5 bg-white"></span>
                 </button>
-                <div className="collapse navbar-collapse" id="navbarNav">
-                    <ul className="navbar-nav ms-auto">
-                        <li className="nav-item">
-                            <Link to={'/'} className="nav-link" aria-current="page">Home</Link>
+                <div className={`nav-menu ${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col p-3 lg:static lg:flex lg:flex-1 lg:justify-end lg:p-0`} id="navbarNav">
+                    <ul className="m-0 flex list-none flex-col p-0 lg:ml-auto lg:flex-row">
+                        <li>
+                            <Link to={'/'} className="block px-3 py-2 text-white no-underline" aria-current="page" onClick={() => setMenuOpen(false)}>Home</Link>
                         </li>
                         {(user) && (
-                            <li className="nav-item">
-                                <Link to={'/posts'} className="nav-link">Posts</Link>
+                            <li>
+                                <Link to={'/posts'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Posts</Link>
                             </li>
                         )}
 
-                        <li className="nav-item">
-                            <Link to={'/albums'} className="nav-link">Albums</Link>
+                        <li>
+                            <Link to={'/albums'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Albums</Link>
                         </li>
 
-                        <li className="nav-item">
-                            <Link to={'/login'} className="nav-link">Login</Link>
+                        <li>
+                            <Link to={'/login'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Login</Link>
                         </li>
                         {(!user) && (
-                            <li className="nav-item">
-                                <Link to={'/register'} className="nav-link">Register</Link>
+                            <li>
+                                <Link to={'/register'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Register</Link>
                             </li>
                         ) || (
-                                <li className="nav-item">
-                                    <span className="nav-link">Ciao {user.name}</span>
+                                <li>
+                                    <span className="block px-3 py-2 text-white">Ciao {user.name}</span>
                                 </li>
                             )}
                     </ul>

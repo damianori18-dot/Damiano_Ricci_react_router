@@ -23,10 +23,10 @@ export default function Register() {
   };
 
   return (
-    <main className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-12 col-md-7 col-lg-5">
-          <h1 className="mb-4">Crea un account</h1>
+    <main className="mx-auto w-full px-3 py-5 sm:max-w-135 md:max-w-180 lg:max-w-240 xl:max-w-285 2xl:max-w-330">
+      <div className="flex justify-center">
+        <div className="w-full md:w-7/12 lg:w-5/12">
+          <h1 className="mb-4 text-[2.5rem] leading-[1.2]">Crea un account</h1>
           <Form onSubmit={handleSubmit}>
             <div className="mb-3">
               <label className="label-style d-block mb-2" htmlFor="name">Nome</label>

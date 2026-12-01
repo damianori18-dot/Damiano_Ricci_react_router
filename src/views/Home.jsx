@@ -45,25 +45,25 @@ export default function Home() {
     <>
       <Hero />
       <Header />
-      <List>
-
-        <li className="list-group-item fw-semibold color-a">Tecnologia scelta da:</li>
-        {listItems.map((item, index) => (
-          <List.Items key={index}>{item}</List.Items>
-        ))}
-
-      </List>
+      <div className="my-8">
+        <List>
+          <li className="px-4 py-2 font-semibold color-a">Tecnologia scelta da:</li>
+          {listItems.map((item, index) => (
+            <List.Items key={index}>{item}</List.Items>
+          ))}
+        </List>
+      </div>
       <Main>
 
-        <Main.Section>
+        <Main.Section className="mb-8">
 
-          <div className="col-12">
-            <h2 className="crimson-text-bold">Prova alcune delle funzionalità dei componenti React</h2>
+          <div className="w-full">
+            <h2 className="mb-2 text-[2rem] leading-[1.2] crimson-text-bold">Prova alcune delle funzionalità dei componenti React</h2>
           </div>
-          <div className="col-12 col-md-6">
+          <div className="w-full md:w-1/2">
             <Main.Section.Counter>
-              <h4 className="crimson-text-bold">Counter: {count}</h4>
-              <div className="d-grid gap-2">
+              <h4 className="mb-2 text-2xl leading-[1.2] crimson-text-bold">Counter: {count}</h4>
+              <div className="grid gap-2">
                 <Main.Section.Counter.Button bg="bg-a" onClick={() => addCounter(count)}>Add</Main.Section.Counter.Button>
                 <Main.Section.Counter.Button bg="bg-s" onClick={() => subCounter(count)}>Subtract</Main.Section.Counter.Button>
               </div>
@@ -71,31 +71,31 @@ export default function Home() {
           </div>
         </Main.Section>
 
-        <hr />
+        <hr className="my-8" />
 
-        <Main.Section>
+        <Main.Section className="mb-4">
 
-          <div className="col-12">
+          <div className="w-full">
             <Main.Section.Form onSubmit={handleSubmit}>
 
-              <div className="row gap-2 mb-5 justify-content-center">
-                <div className="col-8">
-                  <label className="label-style" htmlFor='name'>Name:</label>
+              <div className="mb-4 grid justify-items-center gap-5">
+                <div className="w-full text-left md:w-8/12">
+                  <label className="label-style mb-2 block" htmlFor='name'>Name:</label>
                   <Main.Section.Form.Input value={name}
                     type='text'
                     id='name'
                     onChange={handleName} />
                 </div>
 
-                <div className="col-8 ">
-                  <label className="label-style" htmlFor='email'>Email:</label>
+                <div className="w-full text-left md:w-8/12">
+                  <label className="label-style mb-2 block" htmlFor='email'>Email:</label>
                   <Main.Section.Form.Input value={email}
                     type='email'
                     id='email'
                     onChange={handleEmail} />
                 </div>
 
-                <div className="col-12">
+                <div className="w-full text-center">
                   <Main.Section.Form.Button bg='bg-s'>Submit</Main.Section.Form.Button>
                 </div>
               </div>
@@ -103,14 +103,14 @@ export default function Home() {
             </Main.Section.Form>
 
             <Main.Section.Card>
-              <div className="row row-cols-1 row-cols-md-3 g-4 my-3">
+              <div className="my-3 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {cards.map((card) => (
-                  <div className="col" key={card.email}>
-                    <div className="card">
+                  <div key={card.email}>
+                    <div className="rounded border border-black/10">
 
-                      <div className="card-body">
-                        <h3 className="crimson-text-bold card-title">{card.name}</h3>
-                        <p className="card-text">{card.email}</p>
+                      <div className="p-4">
+                        <h3 className="mb-2 text-[1.75rem] leading-[1.2] crimson-text-bold">{card.name}</h3>
+                        <p>{card.email}</p>
                       </div>
                     </div>
                   </div>

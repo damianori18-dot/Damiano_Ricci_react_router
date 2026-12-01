@@ -7,8 +7,8 @@ export default function Albums() {
 
     return (
         <>
-            <button onClick={() => setUrl('https://jsonplaceholder.typicode.com/albums')}>Albums</button>
-            <button onClick={() => setUrl('https://jsonplaceholder.typicode.com/comments')}>Comments</button>
+            <button className="btn btn-soft btn-info" onClick={() => setUrl('https://jsonplaceholder.typicode.com/albums')}>Albums</button>
+            <button className="btn btn-soft btn-success" onClick={() => setUrl('https://jsonplaceholder.typicode.com/comments')}>Comments</button>
             <ul>
                 {data && data.map((dato) =>
                     <li key={dato.id}>{dato.title || dato.body}</li>

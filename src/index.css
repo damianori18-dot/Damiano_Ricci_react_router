@@ -1,7 +1,21 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+    --breakpoint-sm: 36rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 62rem;
+    --breakpoint-xl: 75rem;
+    --breakpoint-2xl: 87.5rem;
+}
+
 :root {
     --color-p: #FEF8EC;
     --color-s: #003049;
     --color-a: #780000;
+    --color-base-100: var(--color-p);
+    --color-base-content: var(--color-s);
+    background-color: var(--color-base-100);
 
 }
 
@@ -54,15 +68,12 @@
     font-style: normal;
 }
 
-* {
+body {
     color: var(--color-s);
     font-family: "Source Sans 3", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-}
-
-body {
     background-color: var(--color-p);
 }
 
@@ -98,4 +109,18 @@ body {
 
 .nav-scroll{
     background-color: var(--color-a);
+}
+
+.nav-menu {
+    background-color: var(--color-s);
+}
+
+.nav-scroll .nav-menu {
+    background-color: var(--color-a);
+}
+
+@media (min-width: 62rem) {
+    .nav-menu {
+        background-color: transparent;
+    }
 }

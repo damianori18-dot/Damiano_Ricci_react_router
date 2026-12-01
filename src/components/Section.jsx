@@ -3,10 +3,10 @@ import Counter from "./counter"
 import Form from "./form"
 import LoadingData from "./loadingData"
 
-export default function Section({ children }) {
+export default function Section({ children, className = "" }) {
     return (
         <>
-            <section className="row justify-content-center text-center gap-3">
+            <section className={`flex flex-wrap justify-center gap-3 text-center ${className}`}>
                 {children}
             </section>
         </>
