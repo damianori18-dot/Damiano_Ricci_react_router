@@ -4,7 +4,7 @@ import { UserContext } from "../context/UserContext.jsx";
 import useScroll from "../hooks/useScroll.js";
 
 export default function Navbar() {
-    const { user } = useContext(UserContext);
+    const { user, logout } = useContext(UserContext);
     const [scrolled, scrollY] = useScroll()
     const [menuOpen, setMenuOpen] = useState(false)
 
@@ -21,29 +21,34 @@ export default function Navbar() {
                 <div className={`nav-menu ${menuOpen ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col p-3 lg:static lg:flex lg:flex-1 lg:justify-end lg:p-0`} id="navbarNav">
                     <ul className="m-0 flex list-none flex-col p-0 lg:ml-auto lg:flex-row">
                         <li>
-                            <Link to={'/'} className="block px-3 py-2 text-white no-underline" aria-current="page" onClick={() => setMenuOpen(false)}>Home</Link>
+                            <Link to={'/'} className="block px-3 py-2 text-white no-underline" aria-current="page">Home</Link>
                         </li>
                         {(user) && (
                             <li>
-                                <Link to={'/posts'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Posts</Link>
+                                <Link to={'/posts'} className="block px-3 py-2 text-white no-underline">Posts</Link>
                             </li>
                         )}
 
                         <li>
-                            <Link to={'/albums'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Albums</Link>
+                            <Link to={'/albums'} className="block px-3 py-2 text-white no-underline">Albums</Link>
                         </li>
 
                         <li>
-                            <Link to={'/login'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Login</Link>
+                            <Link to={'/login'} className="block px-3 py-2 text-white no-underline">Login</Link>
                         </li>
                         {(!user) && (
                             <li>
-                                <Link to={'/register'} className="block px-3 py-2 text-white no-underline" onClick={() => setMenuOpen(false)}>Register</Link>
+                                <Link to={'/register'} className="block px-3 py-2 text-white no-underline">Register</Link>
                             </li>
                         ) || (
+                            <>
                                 <li>
                                     <span className="block px-3 py-2 text-white">Ciao {user.name}</span>
                                 </li>
+                                <li>
+                                    <Link to={'/'} className="block px-3 py-2 text-blue-500 no-underline" onClick={()=> logout()}>Logout</Link>
+                                </li>
+                            </>
                             )}
                     </ul>
                 </div>
